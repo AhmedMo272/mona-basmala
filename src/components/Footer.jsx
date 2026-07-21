@@ -1,6 +1,27 @@
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
 export default function Footer() {
+  const navigate = useNavigate();
+
+  const handleServicesClick = () => {
+    if (window.location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        document.getElementById("services")?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }, 100);
+      return;
+    }
+
+    document.getElementById("services")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <footer className="bg-[#f3f3f3] mt-20 px-6 md:px-16 py-14">
       <div className="grid md:grid-cols-5 gap-10 items-start">
@@ -17,9 +38,27 @@ export default function Footer() {
         <div>
           <h4 className="font-bold mb-3 text-[#7c52aa]">Links</h4>
           <ul className="text-sm space-y-2 text-gray-600">
-            <li className="hover:text-[#e040a0] cursor-pointer">Home</li>
-            <li className="hover:text-[#e040a0] cursor-pointer">Services</li>
-            <li className="hover:text-[#e040a0] cursor-pointer">Book Now</li>
+            <li>
+              <Link to="/" className="hover:text-[#e040a0] cursor-pointer">
+                Home
+              </Link>
+            </li>
+            <li>
+              <span
+                onClick={handleServicesClick}
+                className="hover:text-[#e040a0] cursor-pointer"
+              >
+                Services
+              </span>
+            </li>
+            <li>
+              <Link
+                to="/booking"
+                className="hover:text-[#e040a0] cursor-pointer"
+              >
+                Book Now
+              </Link>
+            </li>
           </ul>
         </div>
 

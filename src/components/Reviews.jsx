@@ -2,29 +2,29 @@ import { useEffect, useMemo, useState } from "react";
 
 const reviews = [
   {
-    name: "Sara Jenkins",
-    role: "Regular Client",
-    text: "The best hair experience I've ever had! Amanda knew exactly what my hair needed. The color is absolutely stunning and so natural.",
+    name: "سارة السيد",
+    role: "عميلة منتظمة",
+    text: "بجد المكان جميل جدًا والناس لطيفة من أول ما دخلت. شعري بقى ناعم ولامع ومفيش أي تعقيد في المعاملة، وأنا فعلاً هأرجع تاني.",
   },
   {
-    name: "Maya Rodriguez",
-    role: "Fashion Blogger",
-    text: "Elegant, professional, and so welcoming. The salon staff is a vibe! Mona is a true artist when it comes to precision cutting.",
+    name: "منى عبد العزيز",
+    role: "عميلة منذ 2022",
+    text: "أنا بحب الجو ده جدًا، كل حاجة مرتبة والنتيجة فوق المتوقع. حسيت إنّي اتفرجت على نفسي من التوتر بعد الجلسة، وده بجد مهم جدًا.",
   },
   {
-    name: "Diana Thorne",
-    role: "Client since 2023",
-    text: "Found my forever salon! The Keratin treatment changed my life. Smooth hair even in humidity. Highly recommend their services.",
+    name: "هند محمد",
+    role: "عروسة",
+    text: "جيت ليهم قبل فرحي ومكنتش متوقعة النتيجة دي. شعري بقى جميل طول اليوم ومشيت مرتاحة جدًا، وده اللي بيميزهم فعلاً.",
   },
   {
-    name: "Lina Patel",
-    role: "Beauty Enthusiast",
-    text: "The styling and colors are always on point. I feel refreshed every time I leave. Top-tier atmosphere and results.",
+    name: "رانيا إبراهيم",
+    role: " عميلة جديدة",
+    text: "المكان مش بس جميل، لكن المعاملة بجد بتفرق. كل جلسة عندهم بتخليني أحس إنّي في حاجة خاصة بيّ، والنتيجة دائمًا مبهرة.",
   },
   {
-    name: "Ava Smith",
-    role: "Bride-to-be",
-    text: "They made me feel confident for my wedding day. Every detail was perfect, and my hair stayed flawless all night.",
+    name: "مريم فتحي",
+    role: "عميلة جديدة",
+    text: "كنت عايزة حاجة مريحة ومميزة، وفعلاً لقيت ده عندهم. الخدمة ممتازة والنتيجة تخليني أرتاح وتبقى فخورة بشكلي.",
   },
 ];
 
@@ -80,8 +80,7 @@ export default function Reviews() {
               Hear from our lovely community
             </h2>
             <p className="mt-3 text-slate-600 max-w-2xl mx-auto lg:mx-0">
-              Hear from our lovely community about their experiences at
-              Mona&Basmala.
+              Read real experiences from our clients in their own words.
             </p>
           </div>
           {reviews.length > visibleCount && (

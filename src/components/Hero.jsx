@@ -5,6 +5,13 @@ import heroImage from "../assets/images/img1.jpg";
 export default function Hero() {
   const navigate = useNavigate();
 
+  const handleStoryClick = () => {
+    document.getElementById("about")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <section
       className="min-h-screen relative flex items-center px-10"
@@ -48,7 +55,10 @@ export default function Hero() {
               View Treatments
             </button>
 
-            <button className="bg-white text-gray-800 px-6 py-3 rounded-full shadow-lg hover:scale-105 transition">
+            <button
+              className="bg-white text-gray-800 px-6 py-3 rounded-full shadow-lg hover:scale-105 transition"
+              onClick={handleStoryClick}
+            >
               Our Story
             </button>
           </div>

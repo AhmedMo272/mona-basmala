@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 export default function About() {
   return (
-    <section className="py-24 px-6 md:px-16 bg-[#fef7ff]">
+    <section id="about" className="py-24 px-6 md:px-16 bg-[#fef7ff]">
       <div className="flex flex-col md:flex-row items-center gap-12">
         {/* IMAGE */}
         <motion.div

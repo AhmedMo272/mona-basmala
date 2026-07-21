@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const services = [
@@ -8,8 +9,10 @@ const services = [
 ];
 
 export default function Services() {
+  const navigate = useNavigate();
+
   return (
-    <section className="py-20 text-center bg-[#fef7ff]">
+    <section id="services" className="py-20 text-center bg-[#fef7ff]">
       <h2 className="text-3xl font-bold mb-10">Our Services</h2>
 
       <div className="flex flex-wrap justify-center gap-6">
@@ -22,7 +25,10 @@ export default function Services() {
             <h3 className="font-bold text-lg">{s.name}</h3>
             <p className="text-[#7c52aa] mt-2">{s.price}</p>
 
-            <button className="mt-4 bg-[#e040a0] text-white px-4 py-2 rounded-full">
+            <button
+              onClick={() => navigate("/booking")}
+              className="mt-4 bg-[#e040a0] text-white px-4 py-2 rounded-full"
+            >
               Book
             </button>
           </motion.div>

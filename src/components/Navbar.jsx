@@ -48,12 +48,13 @@ export default function Navbar() {
         </div>
 
         {/* CTA BUTTON */}
-        <motion.button
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          className="bg-gradient-to-r from-[#e040a0] to-[#7c52aa] text-white px-6 py-2 rounded-full font-semibold shadow-[0_6px_20px_rgba(224,64,160,0.4)]"
-        >
-          Book Now
+        <motion.button whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }}>
+          <button
+            className="text-white px-6 py-2 rounded-full font-semibold shadow-[0_6px_20px_rgba(224,64,160,0.4)]"
+            onClick={() => (window.location.href = "/booking")}
+          >
+            Book Now
+          </button>
         </motion.button>
       </div>
     </nav>
