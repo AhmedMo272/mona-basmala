@@ -1,8 +1,9 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
 export default function Navbar() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const links = [
     { name: "Home", path: "/" },
@@ -48,13 +49,14 @@ export default function Navbar() {
         </div>
 
         {/* CTA BUTTON */}
-        <motion.button whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }}>
-          <button
-            className="text-white px-6 py-2 rounded-full font-semibold shadow-[0_6px_20px_rgba(224,64,160,0.4)]"
-            onClick={() => (window.location.href = "/booking")}
-          >
-            Book Now
-          </button>
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => navigate("/booking")}
+          className="bg-[#e040a0] text-white px-6 py-2 rounded-full font-semibold shadow-[0_6px_20px_rgba(224,64,160,0.4)]"
+        >
+          Book Now
         </motion.button>
       </div>
     </nav>
