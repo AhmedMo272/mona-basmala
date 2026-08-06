@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 
+const toBase64 = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = (error) => reject(error);
+  });
+
 export default function Booking() {
   const [form, setForm] = useState({
     name: "",
@@ -21,9 +30,6 @@ export default function Booking() {
   const API =
     "https://script.google.com/macros/s/AKfycbxqElLCVsQWbvrSN4I0Pa4uJqYTX7LEzeSlXss79e2uv4rDYXuGjvuQeFvlI1vs0weX4Q/exec";
 
-  const IMGBB_API_KEY =
-    "https://script.google.com/macros/s/AKfycbxqElLCVsQWbvrSN4I0Pa4uJqYTX7LEzeSlXss79e2uv4rDYXuGjvuQeFvlI1vs0weX4Q/exec"; // 🔥 Add your imgbb API key here
-
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -38,35 +44,6 @@ export default function Booking() {
 
   const timeSlots = ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM"];
 
-  // 🔥 رفع الصورة
-  const uploadImage = async () => {
-    if (!file || !IMGBB_API_KEY) return "";
-
-    try {
-      const formData = new FormData();
-      formData.append("image", file);
-
-      const res = await fetch(
-        `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
-
-      if (!res.ok) {
-        console.error("Image upload failed:", res.status);
-        return "";
-      }
-
-      const data = await res.json();
-      return data.data?.url || "";
-    } catch (err) {
-      console.error("Image upload error:", err);
-      return "";
-    }
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -75,19 +52,29 @@ export default function Booking() {
       return;
     }
 
+    if (!file) {
+      alert("Please upload your payment screenshot.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const imageUrl = await uploadImage();
+      const receiptBase64 = await toBase64(file);
 
-      await fetch(API, {
+      const response = await fetch(API, {
         method: "POST",
-        mode: "no-cors",
         body: JSON.stringify({
           ...form,
-          receipt: imageUrl,
+          receipt: receiptBase64,
         }),
       });
+
+      if (!response.ok) {
+        const text = await response.text();
+        console.error("Booking POST failed:", response.status, text);
+        throw new Error("Booking request failed");
+      }
 
       setShowSuccess(true);
 
@@ -214,17 +201,36 @@ export default function Booking() {
           {/* Upload Receipt */}
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-gray-600">
-              Upload Payment Screenshot (optional)
+              Upload Payment Screenshot (required)
             </label>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleFileChange}
-              className="p-2 rounded-full bg-[#fde7f3]"
-            />
+            <div className="relative">
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                required
+                className="absolute inset-0 opacity-0 cursor-pointer"
+              />
+              <div
+                className={`p-4 rounded-2xl border-2 ${
+                  file
+                    ? "border-[#4ade80] bg-[#ecfdf5]"
+                    : "border-dashed border-[#d1d5db] bg-[#f9fafb]"
+                } text-center transition`}
+              >
+                {file ? (
+                  <span className="font-medium text-[#166534]">
+                    📎 {file.name}
+                  </span>
+                ) : (
+                  <span className="text-gray-500">
+                    Click to upload screenshot
+                  </span>
+                )}
+              </div>
+            </div>
 
-            {/* Preview */}
             {preview && (
               <img
                 src={preview}
