@@ -148,7 +148,7 @@ export default function Booking() {
 
           {/* Location */}
           <div className="flex gap-3 mt-2">
-            {["Salon", "Home"].map((loc) => (
+            {["Salon"].map((loc) => (
               <motion.button
                 key={loc}
                 type="button"
@@ -160,7 +160,7 @@ export default function Booking() {
                     : "bg-[#fde7f3] text-gray-600 hover:scale-105"
                 }`}
               >
-                {loc === "Salon" ? "In Salon 💇‍♀️" : "At Home 🏠"}
+                In Salon 💇‍♀️
               </motion.button>
             ))}
           </div>
